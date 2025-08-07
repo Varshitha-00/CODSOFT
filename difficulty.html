@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Difficulty</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: linear-gradient(to right, #8EC5FC, #E0C3FC);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 100px auto;
+      padding: 30px;
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: block;
+      width: 60%;
+      margin: 20px auto;
+      padding: 15px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: white;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .btn.easy {
+      background-color: #4CAF50;
+    }
+
+    .btn.medium {
+      background-color: #FF9800;
+    }
+
+    .btn.hard {
+      background-color: #F44336;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Select Difficulty</h2>
+    <button class="btn easy" onclick="startGame('easy')">Easy (1-100, 10 attempts)</button>
+    <button class="btn medium" onclick="startGame('medium')">Medium (1-100, 7 attempts)</button>
+    <button class="btn hard" onclick="startGame('hard')">Hard (1-100, 5 attempts)</button>
+  </div>
+
+  <script>
+    function startGame(level) {
+      let attempts;
+      if (level === 'easy') attempts = 10;
+      else if (level === 'medium') attempts = 7;
+      else attempts = 5;
+
+      localStorage.setItem("difficulty", level);
+      localStorage.setItem("maxAttempts", attempts);
+      localStorage.setItem("maxNumber", 100);
+      window.location.href = "game.html";
+    }
+  </script>
+</body>
+</html>
+
